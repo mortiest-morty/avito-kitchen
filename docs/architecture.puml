@@ -1,0 +1,18 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title Архитектура Avito Kitchen (C4 Level 2)
+
+Person(user, "Клиент", "Пользователь приложения")
+
+System_Boundary(c1, "Avito Kitchen System") {
+    Container(main_api, "Main API", "Python, FastAPI", "Обрабатывает заказы, рестораны, меню")
+    Container(rest_service, "Restaurant Service", "Python", "Эмулятор ресторана, принимает заказы")
+    ContainerDb(db, "Database", "PostgreSQL", "Хранит рестораны, продукты, заказы")
+}
+
+Rel(user, main_api, "Создает заказ, смотрит меню", "HTTP/JSON")
+Rel(main_api, db, "Читает и пишет данные", "SQLAlchemy")
+Rel(rest_service, main_api, "Запрашивает новые заказы, меняет статус", "HTTP/JSON")
+
+@enduml
